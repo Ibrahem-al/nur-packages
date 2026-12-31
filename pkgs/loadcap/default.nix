@@ -1,7 +1,7 @@
 { lib, fetchurl, python3, python3Packages, runCommand }:
 
 let
-  version = "0.6.2";
+  version = "0.7.0";
 
   module = python3Packages.buildPythonPackage {
     pname = "loadcap";
@@ -9,7 +9,7 @@ let
     pyproject = true;
     src = fetchurl {
       url = "https://github.com/Ibrahem-al/loadcap/releases/download/v${version}/loadcap-${version}.tar.gz";
-      hash = "sha256-q15+R7MCBIlr/VLFoZXVaMSmrmUmTLpNjdeNAo6QpRE=";
+      hash = "sha256-9F8J1JO6UCfRFkGSZnVwlKesYV4S31MrSHAk+pYOwH4=";
     };
     build-system = [ python3Packages.hatchling ];
     dependencies = with python3Packages; [ fastapi psutil uvicorn ];
