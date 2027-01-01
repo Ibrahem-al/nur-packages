@@ -13,4 +13,4 @@ curl -fsS "http://127.0.0.1:$LOADCAP_PORT/" | grep -i '<title>'
 "$bin/loadcap" run --cpu 1 --ram 0.5 -- sh -c 'command -v python3; echo "user site: ${PYTHONNOUSERSITE-kept}"' 2>&1 | tee "$LOADCAP_HOME/out"
 grep -Fx "$(command -v python3)" "$LOADCAP_HOME/out"
 grep -Fx "user site: ${PYTHONNOUSERSITE-kept}" "$LOADCAP_HOME/out"
-if grep -F "coordinator unavailable" "$LOADCAP_HOME/out"; then exit 1; fi
+if grep -E "coordinator unavailable|the queue can't be reached" "$LOADCAP_HOME/out"; then exit 1; fi
